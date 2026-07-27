@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Herramientas de Sostenibilidad — CAE y CBAM/EUDR</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-mark">§</span>
+      <h1>Herramientas de Sostenibilidad</h1>
+    </div>
+    <p>Estimaciones orientativas basadas en la normativa vigente, para ayudarte a dar el primer paso.</p>
+  </header>
+
+  <main class="app-main">
+
+    <!-- ================= VISTA 1: SELECTOR ================= -->
+    <section id="view-selector" class="view">
+      <div class="tool-cards">
+        <button type="button" class="tool-card" data-tool="cae">
+          <span class="icon">⚡</span>
+          <h3>Calculadora CAE</h3>
+          <p>Estima el ahorro energético de una actuación (iluminación LED, caldera/climatización) y su equivalencia en Certificados de Ahorro Energético.</p>
+          <span class="tag">Calculadora</span>
+        </button>
+        <button type="button" class="tool-card" data-tool="cbam">
+          <span class="icon">🚢</span>
+          <h3>Diagnóstico CBAM y EUDR</h3>
+          <p>Comprueba si tu actividad de importación/exportación está afectada por el Mecanismo de Ajuste en Frontera por Carbono o el Reglamento de Deforestación de la UE.</p>
+          <span class="tag">Diagnóstico</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ================= VISTA 2: DATOS DE CONTACTO (lead gate) ================= -->
+    <section id="view-lead" class="view hidden">
+      <button type="button" class="back-link" data-back="view-selector">← Volver</button>
+      <div class="card">
+        <h2>Antes de empezar</h2>
+        <p class="subtitle">Déjanos tus datos para poder enviarte el informe y resolver dudas si las tienes. No compartimos tu información con terceros.</p>
+        <form id="leadForm">
+          <div class="field">
+            <label for="leadNombre">Nombre y apellidos</label>
+            <input type="text" id="leadNombre" required />
+          </div>
+          <div class="field">
+            <label for="leadEmpresa">Empresa</label>
+            <input type="text" id="leadEmpresa" required />
+          </div>
+          <div class="field">
+            <label for="leadEmail">Email</label>
+            <input type="email" id="leadEmail" required />
+          </div>
+          <p class="error-msg" id="leadError">Por favor, rellena todos los campos con un email válido.</p>
+          <div class="btn-row">
+            <button type="submit" class="btn btn-primary">Continuar</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ================= VISTA 3: CALCULADORA CAE ================= -->
+    <section id="view-cae" class="view hidden">
+      <button type="button" class="back-link" data-back="view-selector">← Volver</button>
+      <div class="card">
+        <h2>Calculadora CAE</h2>
+        <p class="subtitle">Selecciona el tipo de actuación de ahorro energético que has realizado o vas a realizar.</p>
+        <div class="radio-cards" id="caeMedidaOptions"></div>
+        <div id="caeCamposDinamicos"></div>
+        <p class="error-msg" id="caeError">Introduce valores válidos en todos los campos.</p>
+        <div class="btn-row">
+          <button type="button" id="caeCalcularBtn" class="btn btn-primary">Calcular</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VISTA 4: DIAGNÓSTICO CBAM / EUDR ================= -->
+    <section id="view-cbam" class="view hidden">
+      <button type="button" class="back-link" data-back="view-selector">← Volver</button>
+      <div class="card">
+        <h2>Diagnóstico CBAM</h2>
+        <p class="subtitle">Mecanismo de Ajuste en Frontera por Carbono — aplica a la importación de determinados productos a la UE.</p>
+        <div class="field">
+          <label for="cbamSector">¿Tu producto pertenece a alguno de estos sectores?</label>
+          <select id="cbamSector"></select>
+        </div>
+        <div class="field">
+          <label for="cbamOrigen">¿De dónde proceden las mercancías?</label>
+          <select id="cbamOrigen">
+            <option value="fuera_ue">De fuera de la Unión Europea</option>
+            <option value="dentro_ue">De dentro de la Unión Europea</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="cbamVolumen">Volumen anual importado de ese producto (toneladas/año)</label>
+          <input type="number" id="cbamVolumen" min="0" step="0.1" placeholder="p. ej. 120" />
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Diagnóstico EUDR</h2>
+        <p class="subtitle">Reglamento de Deforestación de la UE — aplica a determinadas materias primas y sus derivados.</p>
+        <div class="field">
+          <label for="eudrMateria">¿Tu producto está vinculado a alguna de estas materias primas?</label>
+          <select id="eudrMateria"></select>
+        </div>
+        <div class="checkbox-row">
+          <input type="checkbox" id="eudrDiligencia" />
+          <label for="eudrDiligencia">Ya disponemos de un sistema de diligencia debida / geolocalización de parcelas</label>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" id="cbamGenerarBtn" class="btn btn-primary">Generar diagnóstico</button>
+      </div>
+    </section>
+
+    <!-- ================= VISTA 5: RESULTADO ================= -->
+    <section id="view-result" class="view hidden">
+      <button type="button" class="back-link" data-back="view-selector">← Volver al inicio</button>
+      <div class="card" id="resultCard">
+        <!-- Contenido generado dinámicamente por app.js -->
+      </div>
+      <p class="footer-note">Informe generado automáticamente a partir de la normativa vigente citada. Cámara de Zaragoza.</p>
+    </section>
+
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="formulas.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

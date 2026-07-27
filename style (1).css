@@ -1,0 +1,297 @@
+:root {
+  /* Paleta corporativa Cámara de Zaragoza (misma que legislacion-arbol-app) */
+  --bg: #f7f7f7;
+  --surface: #ffffff;
+  --surface-2: #f7f7f7;
+  --border: #dcdcdc;
+  --text: #333333;
+  --text-muted: #666666;
+  --text-faint: #999999;
+  --navy: #4468cc;
+  --navy-2: #ff0048;
+  --accent: #ff0048;
+  --accent-soft: #ffe0e8;
+  --secondary: #fcda01;
+  --green: #15803d;
+  --green-soft: #dcfce7;
+  --radius: 12px;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.12);
+  --shadow-lg: 0 16px 48px rgba(15, 23, 42, 0.22);
+  font-family: "Segoe UI", "Inter", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.hidden { display: none !important; }
+
+/* ============================= HEADER ============================= */
+.app-header {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+  color: #fff;
+  padding: 22px 24px;
+  text-align: center;
+}
+
+.app-header .brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.18);
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.app-header p {
+  margin: 0;
+  font-size: 13.5px;
+  color: #f0ddee;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+/* ============================= LAYOUT ============================= */
+.app-main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 28px 20px 80px;
+}
+
+.view { display: flex; flex-direction: column; gap: 18px; }
+
+.back-link {
+  align-self: flex-start;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 6px 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.back-link:hover { color: var(--accent); }
+
+/* ============================= TARJETAS SELECTOR ============================= */
+.tool-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+@media (max-width: 620px) { .tool-cards { grid-template-columns: 1fr; } }
+
+.tool-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+.tool-card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+.tool-card .icon { font-size: 30px; margin-bottom: 10px; display: block; }
+.tool-card h3 { margin: 0 0 6px; font-size: 16.5px; color: var(--text); }
+.tool-card p { margin: 0; font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+.tool-card .tag {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+/* ============================= TARJETA / PANEL GENÉRICO ============================= */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.card h2 { margin: 0 0 4px; font-size: 18px; color: var(--text); }
+.card .subtitle { margin: 0 0 18px; font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+
+/* ============================= FORMULARIOS ============================= */
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+.field label { font-size: 13px; font-weight: 600; color: var(--text); }
+.field .hint { font-size: 11.5px; color: var(--text-faint); }
+
+.field input[type="text"],
+.field input[type="email"],
+.field input[type="number"],
+.field select {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--surface-2);
+  font-family: inherit;
+}
+.field input:focus, .field select:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: var(--surface);
+}
+
+.radio-cards { display: grid; gap: 10px; }
+.radio-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  cursor: pointer;
+  background: var(--surface-2);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.radio-card:hover { border-color: var(--accent); }
+.radio-card.selected { border-color: var(--accent); background: var(--accent-soft); }
+.radio-card input { margin-top: 3px; accent-color: var(--accent); }
+.radio-card .radio-label { font-size: 13.5px; font-weight: 600; color: var(--text); }
+.radio-card .radio-desc { font-size: 12px; color: var(--text-muted); margin-top: 2px; line-height: 1.4; }
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  color: var(--text);
+  margin-bottom: 14px;
+}
+.checkbox-row input { accent-color: var(--accent); width: 16px; height: 16px; }
+
+/* ============================= BOTONES ============================= */
+.btn {
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 8px;
+  padding: 12px 20px;
+  font-family: inherit;
+  transition: background 0.15s ease, transform 0.1s ease, opacity 0.15s ease;
+}
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover:not(:disabled) { background: #e0003f; }
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.btn-secondary:hover { background: var(--surface-2); }
+
+.btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+
+/* ============================= RESULTADO ============================= */
+.result-banner {
+  border-radius: 10px;
+  padding: 16px 18px;
+  margin-bottom: 18px;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.result-banner.aplica { background: var(--accent-soft); border: 1px solid #ffb3c7; color: #7a0026; }
+.result-banner.no-aplica { background: var(--green-soft); border: 1px solid #86efac; color: #14532d; }
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+@media (max-width: 480px) { .stat-grid { grid-template-columns: 1fr; } }
+
+.stat-tile {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  text-align: center;
+}
+.stat-tile .stat-value { font-size: 26px; font-weight: 800; color: var(--accent); }
+.stat-tile .stat-label { font-size: 11.5px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; margin-top: 4px; }
+
+.checklist { list-style: none; padding: 0; margin: 0 0 18px; display: flex; flex-direction: column; gap: 10px; }
+.checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--text);
+}
+.checklist li::before { content: "☐"; color: var(--accent); font-size: 15px; flex: none; }
+
+.disclaimer {
+  font-size: 11.5px;
+  color: var(--text-faint);
+  line-height: 1.5;
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+  margin-top: 6px;
+}
+
+.detalle-calculo {
+  font-size: 12px;
+  color: var(--text-faint);
+  font-family: "Consolas", "Courier New", monospace;
+  background: var(--surface-2);
+  border-radius: 6px;
+  padding: 8px 10px;
+  margin-bottom: 18px;
+}
+
+.error-msg { color: var(--accent); font-size: 12.5px; margin-top: -6px; margin-bottom: 10px; display: none; }
+.error-msg.visible { display: block; }
+
+.footer-note {
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--text-faint);
+  margin-top: 24px;
+}
